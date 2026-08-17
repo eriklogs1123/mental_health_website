@@ -4,7 +4,6 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { useLoginMutation } from "@/hooks/useAuthMutations";
 import { loginSchema, type LoginFormValues } from "@/schema/loginSchema";
@@ -84,19 +83,11 @@ export function LoginForm() {
 
         <p className="text-muted-foreground mt-6 text-center text-sm">
           {t("auth.noAccount")}{" "}
-          <button
-            type="button"
-            className="text-primary font-medium hover:underline"
-            onClick={() => toast.info(t("portal.comingSoon"))}
-          >
+          <Link href="/register" className="text-primary font-medium hover:underline">
             {t("auth.createAccount")}
-          </button>
+          </Link>
         </p>
       </div>
-
-      <p className="text-muted-foreground mt-5 text-center text-xs">
-        Demo: admin@mentalhealth.local / password
-      </p>
     </div>
   );
 }

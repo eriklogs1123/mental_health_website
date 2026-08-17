@@ -5,6 +5,17 @@ export interface LoginCredentials {
   password: string;
 }
 
+export interface RegisterPayload {
+  name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+  phone?: string;
+  role: "patient" | "doctor";
+  license_number?: string;
+  specialization?: string;
+}
+
 export interface LoginResponse {
   user: AppUser;
   token: string;

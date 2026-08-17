@@ -1,7 +1,23 @@
 import { api } from "@/api/api";
-import type { LoginCredentials, LoginResponse, MeResponse } from "@/interface/auth";
+import type {
+  LoginCredentials,
+  LoginResponse,
+  MeResponse,
+  RegisterPayload,
+} from "@/interface/auth";
 import type { ApiSuccessResponse } from "@/interface/common";
 import type { AppUser, UpdateProfilePayload } from "@/interface/user";
+
+export async function registerApi(
+  payload: RegisterPayload,
+): Promise<LoginResponse> {
+  const result = await api.post<ApiSuccessResponse<LoginResponse>>(
+    "auth/register",
+    payload,
+  );
+  const body = result as unknown as ApiSuccessResponse<LoginResponse>;
+  return body.data;
+}
 
 export async function loginApi(
   credentials: LoginCredentials,
